@@ -23,8 +23,15 @@ type rpcRequest struct {
 }
 
 type rpcResponse struct {
-	Result any    `json:"result,omitempty"`
-	Error  string `json:"error,omitempty"`
+	Result any       `json:"result,omitempty"`
+	Error  *rpcError `json:"error,omitempty"`
+}
+
+// rpcError is the error object OpsOrch Core v0.5+ expects. Core turns a code
+// of bad_request or not_found into HTTP 400/404 and anything else into 502.
+type rpcError struct {
+	Code    string `json:"code,omitempty"`
+	Message string `json:"message"`
 }
 
 var provider *adapter.Provider
@@ -80,5 +87,5 @@ func ensureProvider(cfg map[string]any) (*adapter.Provider, error) {
 }
 
 func writeErr(enc *json.Encoder, err error) {
-	_ = enc.Encode(rpcResponse{Error: err.Error()})
+	_ = enc.Encode(rpcResponse{Error: &rpcError{Message: err.Error()}})
 }
