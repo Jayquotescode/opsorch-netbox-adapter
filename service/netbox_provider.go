@@ -249,20 +249,20 @@ type nbChoice struct {
 }
 
 type nbObject struct {
-	ID             int            `json:"id"`
-	Name           *string        `json:"name"` // devices may be unnamed
-	Display        string         `json:"display"`
-	DisplayURL     string         `json:"display_url"`
-	Status         *nbChoice      `json:"status"`
-	Site           *nbRef         `json:"site"`
-	Tenant         *nbRef         `json:"tenant"`
-	Role           *nbRef         `json:"role"`
-	DeviceRole     *nbRef         `json:"device_role"` // NetBox < 3.6
-	Platform       *nbRef         `json:"platform"`
-	Cluster        *nbRef         `json:"cluster"`
-	Device         *nbRef         `json:"device"`
-	VirtualMachine *nbRef         `json:"virtual_machine"`
-	Parent         *nbRef         `json:"parent"` // IPAM services, NetBox >= 4.3
+	ID             int       `json:"id"`
+	Name           *string   `json:"name"` // devices may be unnamed
+	Display        string    `json:"display"`
+	DisplayURL     string    `json:"display_url"`
+	Status         *nbChoice `json:"status"`
+	Site           *nbRef    `json:"site"`
+	Tenant         *nbRef    `json:"tenant"`
+	Role           *nbRef    `json:"role"`
+	DeviceRole     *nbRef    `json:"device_role"` // NetBox < 3.6
+	Platform       *nbRef    `json:"platform"`
+	Cluster        *nbRef    `json:"cluster"`
+	Device         *nbRef    `json:"device"`
+	VirtualMachine *nbRef    `json:"virtual_machine"`
+	Parent         *nbRef    `json:"parent"` // IPAM services, NetBox >= 4.3
 	PrimaryIP      *struct {
 		Address string `json:"address"`
 	} `json:"primary_ip"`

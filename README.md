@@ -62,7 +62,7 @@ curl -s -H 'Authorization: Bearer change-me' -X POST localhost:8080/services/que
   -d '{"name":"core","tags":{"site":"lon1","status":"active"},"limit":20}'
 ```
 
-In-process mode instead of a plugin: import `_ "github.com/yourorg/opsorch-netbox-adapter/service"`
+In-process mode instead of a plugin: import `_ "github.com/Jayquotescode/opsorch-netbox-adapter/service"`
 into your core build and set `OPSORCH_SERVICE_PROVIDER=netbox`.
 
 Docker:

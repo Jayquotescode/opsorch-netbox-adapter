@@ -1,4 +1,4 @@
-module github.com/yourorg/opsorch-netbox-adapter
+module github.com/Jayquotescode/opsorch-netbox-adapter
 
 go 1.22
 

@@ -12,8 +12,8 @@ import (
 	"io"
 	"os"
 
+	adapter "github.com/Jayquotescode/opsorch-netbox-adapter/service"
 	"github.com/opsorch/opsorch-core/schema"
-	adapter "github.com/yourorg/opsorch-netbox-adapter/service"
 )
 
 type rpcRequest struct {
